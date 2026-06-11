@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 - TaleMe</title>
+<link rel="stylesheet" href="chapter1.css">
+</head>
+<body>
+<!-- STORY PANELS -->
+ <div class="cover">
+    <img src="chapter1cover.jpg" alt="">
+ </div>
+<div class="video-container">
+
+    <img class="vid" src="PANEL 1.gif">
+
+    <img class="vid" src="PANEL 2. GIF">
+
+    <img class="vid" src="PANEL 3.jpg">
+
+    <img class="vid" src="PANEL 4.jpg">
+
+    <img class="vid" src="PANEL 5.jpg">
+
+    <img class="vid" src="PANEL 6.jpg">
+
+    <img class="vid" src="PANEL 7.jpg">
+
+    <video class="vid" >
+        <source src="STORY PANELS (CHAPTERS) - PANEL 8.mp4">
+    </video>
+
+    <video class="vid" >
+        <source src="STORY PANELS (CHAPTERS) - PANEL 9.mp4">
+    </video>
+
+    <video class="vid">
+        <source src="STORY PANELS (CHAPTERS) - PANEL 10.mp4">
+    </video>
+</div>
+
+<!-- NEXT BUTTON -->
+<div class="next-container">
+<button id="nextBtn">
+    NEXT ➜
+</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">
+</div>
+<ul class="nav-links">
+<li>
+<a href="chapter1.html">
+Chapter 1
+</a>
+</li>
+<li>
+<a id="chapter2" class="locked">
+🔒 Chapter 2
+</a>
+</li>
+<li>
+<a class="locked">
+🔒 Chapter 3
+</a>
+</li>
+<li>
+<a class="locked">
+🔒 Chapter 4
+</a>
+</li>
+<li>
+<a class="locked">
+🔒 Chapter 5
+</a>
+</li>
+</ul>
+<div class="burger">
+<div class="line1"></div>
+<div class="line2"></div>
+<div class="line3"></div>
+</div>
+</nav>
+<script>
+// BURGER MENU
+const burger = document.querySelector(".burger");
+const menu = document.querySelector(".nav-links");
+burger.onclick = ()=>{
+menu.classList.toggle("active");
+burger.classList.toggle("toggle");
+
+}
+
+// NEXT BUTTON
+
+const nextBtn = document.getElementById("nextBtn");
+nextBtn.onclick = ()=>{
+// unlock chapter 2
+
+localStorage.setItem(
+"chapter2",
+"unlocked"
+);
+
+window.location.href="chapter2.html";
+
+}
+
+// CHECK IF UNLOCKED
+
+let unlocked = localStorage.getItem("chapter2");
+if(unlocked=="unlocked"){
+let chapter2 = document.getElementById("chapter2");
+chapter2.innerHTML="Chapter 2";
+chapter2.href="chapter2.html";
+chapter2.classList.remove("locked");
+}
+
+</script>
+
+
+
+</body>
+</html>
